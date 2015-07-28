@@ -25,19 +25,20 @@ iptables -h
 
 1. Install iptables
    #sudo apt-get install iptables
-2. Accept income traffic: SSH,HTTP,NTP,HTTPS
-   sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
-   sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
-   sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT
-   sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+2. Accept income traffic: SSH,HTTP,NTP,HTTPS    
+   sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT    
+   sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT    
+   sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT    
+   sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT    
    sudo iptables -A INPUT -p tcp --dport 56789 -j ACCEPT
   
 3. Allow Mongodb in/out traffic from database server IP, config server IP     
-   iptables -A INPUT -s <ip-address> -p tcp --destination-port 27017 -m state --state NEW,ESTABLISHED -j
-       ACCEPT    
-   iptables -A INPUT -s <ip-address> -p tcp --destination-port 27019 -m state --state NEW,ESTABLISHED -j
-       ACCEPT     
-   iptables -A OUTPUT -d <ip-address> -p tcp --source-port 27017 -m state --state ESTABLISHED -j ACCEPT    
+   iptables -A INPUT -s <ip-address> -p tcp --destination-port 27017     
+         -m state --state NEW,ESTABLISHED -j ACCEPT    
+   iptables -A INPUT -s <ip-address> -p tcp --destination-port 27019     
+         -m state --state NEW,ESTABLISHED -j ACCEPT     
+   iptables -A OUTPUT -d <ip-address> -p tcp --source-port 27017     
+         -m state --state ESTABLISHED -j ACCEPT    
    
 4. Preserve current sessions    
    sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT 
