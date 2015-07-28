@@ -15,13 +15,13 @@ B.Setup Tomcat
 
 # A. Set IPTables(FireWall)
 Port to be opened:
-22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 27017, 27019(Mongodb), 56789(Koding), loopback.
-Port might need:
-Mongodb: 27018,28017.
-Reference:
-https://help.ubuntu.com/community/IptablesHowTo?action=show&redirect=Iptables
-For more help of iptables commands, type
-iptables -h
+22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 27017, 27019(Mongodb), 56789(Koding), loopback.    
+Port might need:    
+Mongodb: 27018,28017.    
+Reference:    
+https://help.ubuntu.com/community/IptablesHowTo?action=show&redirect=Iptables    
+For more help of iptables commands, type    
+iptables -h    
 
 1. Install iptables
    #sudo apt-get install iptables
@@ -32,23 +32,23 @@ iptables -h
    sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
    sudo iptables -A INPUT -p tcp --dport 56789 -j ACCEPT
   
-3. Allow Mongodb in/out traffic from database server IP, config server IP
+3. Allow Mongodb in/out traffic from database server IP, config server IP     
    iptables -A INPUT -s <ip-address> -p tcp --destination-port 27017 -m state --state NEW,ESTABLISHED -j
-       ACCEPT 
+       ACCEPT    
    iptables -A INPUT -s <ip-address> -p tcp --destination-port 27019 -m state --state NEW,ESTABLISHED -j
-       ACCEPT 
-   iptables -A OUTPUT -d <ip-address> -p tcp --source-port 27017 -m state --state ESTABLISHED -j ACCEPT
+       ACCEPT     
+   iptables -A OUTPUT -d <ip-address> -p tcp --source-port 27017 -m state --state ESTABLISHED -j ACCEPT    
    
-4. Preserve current sessions
-   sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+4. Preserve current sessions    
+   sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT 
 
-5. Enable loopback
+5. Enable loopback    
    sudo iptables -I INPUT 1 -i lo -j ACCEPT
 
-6. Block all of the rest
+6. Block all of the rest    
    sudo iptables -A INPUT -j DROP
 
-7. Verify the result with the following command
+7. Verify the result with the following command    
    iptables -L
    ![](https://github.com/loganlo/resources/blob/master/A1.png)
    Login in your VM again to ensure you are not shut out.
