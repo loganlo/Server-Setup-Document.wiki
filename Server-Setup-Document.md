@@ -1,8 +1,9 @@
 # Environment:
-Ubuntu, VM on Koding.com
-Content:
-A.Set IPTables(FireWall)
-B.Setup Tomcat
+Ubuntu, VM on Koding.com    
+Content:    
+A.Set IPTables(FireWall)    
+B.Setup Tomcat    
+
 
 # Preparations:
 1. Apply for a virtual machine on Koding.com, login.
@@ -14,7 +15,7 @@ B.Setup Tomcat
 
 
 # A. Set IPTables(FireWall)
-Port to be opened:
+Port to be opened:    
 22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 27017, 27019(Mongodb), 56789(Koding), loopback.    
 Port might need:    
 Mongodb: 27018,28017.    
