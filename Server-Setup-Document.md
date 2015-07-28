@@ -7,7 +7,7 @@ B.Setup Tomcat
 # Preparations:
 1. Apply for a virtual machine on Koding.com, login.
 2. Access /root as super user by the following command
-   #sudo su -
+   sudo su -
 3. If you meet problem, you can "Reinitialize" your VM.
 prep1 -> prep2
 
@@ -19,29 +19,30 @@ Mongodb: 27018,27019,28017
 Reference:
 https://help.ubuntu.com/community/IptablesHowTo?action=show&redirect=Iptables
 For more help of iptables commands, type
-#iptables -h
+iptables -h
 
 1. Install iptables
    #sudo apt-get install iptables
 2. Accept income traffic: SSH,HTTP,NTP,HTTPS
-   #sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
-   #sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
-   #sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT
-   #sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+   sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+   sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+   sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT
+   sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
   
 3. Allow Mongodb in/out traffic from database server IP, config server IP
-   #iptables -A INPUT -s <ip-address> -p tcp --destination-port 27017 -m state --state NEW,ESTABLISHED -j
+   iptables -A INPUT -s <ip-address> -p tcp --destination-port 27017 -m state --state NEW,ESTABLISHED -j
        ACCEPT 
-   #iptables -A INPUT -s <ip-address> -p tcp --destination-port 27019 -m state --state NEW,ESTABLISHED -j
+   iptables -A INPUT -s <ip-address> -p tcp --destination-port 27019 -m state --state NEW,ESTABLISHED -j
        ACCEPT 
-   #iptables -A OUTPUT -d <ip-address> -p tcp --source-port 27017 -m state --state ESTABLISHED -j ACCEPT
+   iptables -A OUTPUT -d <ip-address> -p tcp --source-port 27017 -m state --state ESTABLISHED -j ACCEPT
    
 4. Preserve current sessions
-   #sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+   sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
 5. Enable loopback
-   #sudo iptables -I INPUT 1 -i lo -j ACCEPT
+   sudo iptables -I INPUT 1 -i lo -j ACCEPT
 
 6. Block all of the rest
-   #sudo iptables -A INPUT -j DROP
-  
+   sudo iptables -A INPUT -j DROP
+
+
