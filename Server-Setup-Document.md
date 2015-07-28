@@ -62,5 +62,6 @@ iptables -h
 2. Decompress   
    sudo tar -zxf /tmp/apache-tomcat-*.tar.gz -C /opt
 
-3. 
+3. Move    
+   sudo mv /opt/apache-tomcat-8.0.24/ /home/loganlo/tomcat
 
