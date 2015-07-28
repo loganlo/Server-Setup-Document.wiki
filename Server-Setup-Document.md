@@ -24,7 +24,7 @@ https://help.ubuntu.com/community/IptablesHowTo?action=show&redirect=Iptables
 For more help of iptables commands, type    
 iptables -h    
 
-1. Install iptables
+1. Install iptables    
    #sudo apt-get install iptables
 2. Accept income traffic: SSH,HTTP,NTP,HTTPS    
    sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT    
