@@ -9,13 +9,15 @@ B.Setup Tomcat
 2. Access /root as super user by the following command
    sudo su -
 3. If you meet problem, you can "Reinitialize" your VM.
-prep1 -> prep2
+![](https://github.com/loganlo/resources/blob/master/Prep%201.jpg)
+![](https://github.com/loganlo/resources/blob/master/prep2.jpg)
+
 
 # A. Set IPTables(FireWall)
 Port to be opened:
-22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 27017, 27019(Mongodb), 56789(Koding), loopback
+22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 27017, 27019(Mongodb), 56789(Koding), loopback.
 Port might need:
-Mongodb: 27018,28017
+Mongodb: 27018,28017.
 Reference:
 https://help.ubuntu.com/community/IptablesHowTo?action=show&redirect=Iptables
 For more help of iptables commands, type
@@ -45,5 +47,12 @@ iptables -h
 
 6. Block all of the rest
    sudo iptables -A INPUT -j DROP
+
+7. Verify the result with the following command
+   iptables -L
+   ![](https://github.com/loganlo/resources/blob/master/A1.png)
+   Login in your VM again to ensure you are not shut out.
+
+B. 
 
 
