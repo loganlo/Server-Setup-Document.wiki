@@ -55,6 +55,12 @@ iptables -h
    ![](https://github.com/loganlo/resources/blob/master/A1.png)
    Login in your VM again to ensure you are not shut out.
 
-B. 
+# B. Install Tomcat
+1. Download latest tomcat, find path from official website    
+   wget http://apache.mesi.com.ar/tomcat/tomcat-8/v8.0.24/bin/apache-tomcat-8.0.24.tar.gz -P /tmp
 
+2. Decompress   
+   sudo tar -zxf /tmp/apache-tomcat-*.tar.gz -C /opt
+
+3. 
 
