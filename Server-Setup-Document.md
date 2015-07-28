@@ -13,9 +13,9 @@ prep1 -> prep2
 
 # A. Set IPTables(FireWall)
 Port to be opened:
-22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 27017(Mongodb), 27019(Mongodb config server), loopback
+22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 27017, 27019(Mongodb), 56789(Koding), loopback
 Port might need:
-Mongodb: 27018,27019,28017
+Mongodb: 27018,28017
 Reference:
 https://help.ubuntu.com/community/IptablesHowTo?action=show&redirect=Iptables
 For more help of iptables commands, type
@@ -28,6 +28,7 @@ iptables -h
    sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
    sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT
    sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+   sudo iptables -A INPUT -p tcp --dport 56789 -j ACCEPT
   
 3. Allow Mongodb in/out traffic from database server IP, config server IP
    iptables -A INPUT -s <ip-address> -p tcp --destination-port 27017 -m state --state NEW,ESTABLISHED -j
