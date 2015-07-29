@@ -124,16 +124,16 @@ For more help of iptables commands, type
 
 
 # D. Setup Mongodb
-1. Install Mongodb by following commands:
-   `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10`    
-   `echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list`    
-   `sudo apt-get update`   
-   `sudo apt-get install -y mongodb-org`   
-   `sudo apt-get install -y mongodb-org=3.0.4 mongodb-org-server=3.0.4 mongodb-org-shell=3.0.4 mongodb-org-mongos=3.0.4 mongodb-org-tools=3.0.4`   
-   `echo "mongodb-org hold" | sudo dpkg --set-selections`   
-   `echo "mongodb-org-server hold" | sudo dpkg --set-selections`   
-   `echo "mongodb-org-shell hold" | sudo dpkg --set-selections`   
-   `echo "mongodb-org-mongos hold" | sudo dpkg --set-selections`   
-   `echo "mongodb-org-tools hold" | sudo dpkg --set-selections`   
+1. Install Mongodb by following commands:   
+   a. `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10`    
+   b. `echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list`    
+   c. `sudo apt-get update`   
+   d. `sudo apt-get install -y mongodb-org`   
+   e. `sudo apt-get install -y mongodb-org=3.0.4 mongodb-org-server=3.0.4 mongodb-org-shell=3.0.4 mongodb-org-mongos=3.0.4 mongodb-org-tools=3.0.4`   
+   f. `echo "mongodb-org hold" | sudo dpkg --set-selections`   
+   g. `echo "mongodb-org-server hold" | sudo dpkg --set-selections`   
+   h. `echo "mongodb-org-shell hold" | sudo dpkg --set-selections`   
+   i. `echo "mongodb-org-mongos hold" | sudo dpkg --set-selections`   
+   j. `echo "mongodb-org-tools hold" | sudo dpkg --set-selections`   
 
 2. 
