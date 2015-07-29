@@ -8,7 +8,7 @@ B.Setup Tomcat
 # Preparations:
 1. Apply for a virtual machine on Koding.com, login.
 2. Access /root as super user by the following command
-   sudo su -
+   `sudo su -`
 3. If you meet problem, you can "Reinitialize" your VM.
 ![](https://github.com/loganlo/resources/blob/master/Prep%201.jpg)
 ![](https://github.com/loganlo/resources/blob/master/prep2.jpg)
@@ -23,62 +23,62 @@ Mongodb: 27018,28017.
 Reference:    
 https://help.ubuntu.com/community/IptablesHowTo?action=show&redirect=Iptables    
 For more help of iptables commands, type    
-iptables -h    
+`iptables -h`    
 
 1. Install iptables    
-   #sudo apt-get install iptables
+   `sudo apt-get install iptables`
 2. Accept income traffic: SSH,HTTP,NTP,HTTPS    
-   sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT    
-   sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT    
-   sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT    
-   sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT    
-   sudo iptables -A INPUT -p tcp --dport 8084 -j ACCEPT   
-   sudo iptables -A INPUT -p tcp --dport 56789 -j ACCEPT
+   `sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT    `
+   `sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT    `
+   `sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT    `
+   `sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT    `
+   `sudo iptables -A INPUT -p tcp --dport 8084 -j ACCEPT   `
+   `sudo iptables -A INPUT -p tcp --dport 56789 -j ACCEPT`
   
 3. Allow Mongodb in/out traffic   
-   sudo iptables -A INPUT -p tcp --destination-port 27017     
-         -m state --state NEW,ESTABLISHED -j ACCEPT    
-   sudo iptables -A INPUT -p tcp --destination-port 27019     
-         -m state --state NEW,ESTABLISHED -j ACCEPT       
+   `sudo iptables -A INPUT -p tcp --destination-port 27017     `
+         `-m state --state NEW,ESTABLISHED -j ACCEPT    `
+   `sudo iptables -A INPUT -p tcp --destination-port 27019     `
+         `-m state --state NEW,ESTABLISHED -j ACCEPT`       
    
 4. Preserve current sessions    
-   sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT  
+   `sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT ` 
 
 5. Enable loopback    
-   sudo iptables -I INPUT 1 -i lo -j ACCEPT
+   `sudo iptables -I INPUT 1 -i lo -j ACCEPT`
 
 6. Block all of the rest    
-   sudo iptables -A INPUT -j DROP
+   `sudo iptables -A INPUT -j DROP`
 
 7. Verify the result with the following command    
-   iptables -L
+   `iptables -L`
    ![](https://github.com/loganlo/resources/blob/master/A1.png)
    Refresh your VM to ensure you are not shut out.
 
 8. Save firewall configurations   
    (a) Save your firewall rules  
-      sudo sh -c "iptables-save > /etc/iptables.rules"    
+      `sudo sh -c "iptables-save > /etc/iptables.rules"`    
    (b) Open network interface configuration file   
-      sudo nano /etc/network/interfaces   
+      `sudo nano /etc/network/interfaces`   
    (c) Assume interface eth0 is used, let the current rule to be loaded    
        before interface is up(pre-up) and after it is down(post-down).    
-       Add the following scripts after "iface lo inet loopback"    
-      pre-up iptables-restore < /etc/iptables.rules    
-      post-down iptables-restore < /etc/iptables.downrules    
+       Add the following scripts after `iface lo inet loopback`    
+      `pre-up iptables-restore < /etc/iptables.rules    `
+      `post-down iptables-restore < /etc/iptables.downrules`    
+
+add image A2   
 
 # B. Install Tomcat
 1. Download latest tomcat, find path from official website    
-   wget http://apache.mesi.com.ar/tomcat/tomcat-8/v8.0.24/bin/apache-tomcat-8.0.24.tar.gz -P /tmp
+   `wget http://apache.mesi.com.ar/tomcat/tomcat-8/v8.0.24/bin/apache-tomcat-8.0.24.tar.gz -P /tmp`
 
-2. Decompress   
-   sudo tar -zxf /tmp/apache-tomcat-*.tar.gz -C /opt
+2. Decompress and move   
+   `sudo tar -zxf /tmp/apache-tomcat-*.tar.gz -C /opt`
+   `sudo mv /opt/apache-tomcat-8.0.24/ /home/loganlo/tomcat`    
 
-3. Move    
-   sudo mv /opt/apache-tomcat-8.0.24/ /home/loganlo/tomcat    
-
-4. Set user name/ password   
+3. Set username/ password   
    (a) Open file tomcat-users.xml   
-       sudo nano /home/loganlo/tomcat/conf/tomcat-users.xml   
+       `sudo nano /home/loganlo/tomcat/conf/tomcat-users.xml`   
    (b) Add these lines just above `</tomcat-users>`     
        `<role rolename=“manager-gui”/>`     
        `<role rolename=“manager-script”/>`     
@@ -89,19 +89,19 @@ iptables -h
  
 5. Change tomcat server port    
    (a) Open file server.xml   
-       sudo nano /home/loganlo/tomcat/conf/server.xml
+       `sudo nano /home/loganlo/tomcat/conf/server.xml`
    (b) Find this line, change the port 8080 to 8084   
-       <Connector port="**8084**" protocol="HTTP/1.1" ….>    
+       `<Connector port="**8084**" protocol="HTTP/1.1" ….>`    
 
 6. Execute Tomcat    
    (a) Execute Tomcat     
-      sudo bash /home/loganlo/tomcat/bin/startup.sh   
-   (b) Check the url path of tomcat    
-
+      `sudo bash /home/loganlo/tomcat/bin/startup.sh`   
+   (b) Check the url path of tomcat with your browser as follows.    
+      The domain name shall be "yourusername".koding.io      
+      `loganlo.koding.io:8084/manager`    
 
 7. Try Java container, upload an application(.WAR file) to Tomcat    
    (a) Download Calendar.war from    
       https://code.google.com/p/gwt-examples/downloads/detail?name=Calendar.war    
  
    (b)
-
