@@ -1,9 +1,10 @@
 # Environment:
-Ubuntu, VM on Koding.com    
+Server: Ubuntu, VM on Koding.com    Localhost: Mac OSx10
 Content:    
 A.Set IPTables(FireWall)    
 B.Setup Tomcat    
-
+C.
+D. Setup Mongodb
 
 # Preparations:
 1. Apply for a virtual machine on Koding.com, login.
@@ -118,12 +119,37 @@ For more help of iptables commands, type
 ![](https://github.com/loganlo/resources/blob/master/B4.png)
 
 # C. Set SSH
-1. 
+Reference:   
+https://help.github.com/articles/generating-ssh-keys/#platform-linux   
+http://learn.koding.com/guides/ssh-into-your-vm/   
+1. Generate a new SSL key on localhost   
+   a. Generate a key by username, here for example "loganlo"   
+      `ssh-keygen -t rsa -b 4096 -C loganlo`   
+   b. Decide the storage path of key file. Here just press "Enter" for    
+      /loganlo/.ssh/id_rsa     
+      Enter password twice, here for example "loganlo".   
+![](https://github.com/loganlo/resources/blob/master/C1.png)
 
+   c. Add your key to the ssh-agent.   
+      `eval "$(ssh-agent -s)"`   
+      `ssh-add ~/.ssh/id_rsa`   
+      Enter password again.    
+![](https://github.com/loganlo/resources/blob/master/C2.png)
+   d. Copy your public key from .ssh/id_rsa.pub     
 
+2. Add key in your server on Koding VM   
+   On your VM on Koding.com, Create folder ".ssh" and file "authorized_keys".   
+   `mkdir -p ~/.ssh`
+   `nano ~/.ssh/authorized_keys`
+   Paste the public key from step 1 to "authorized_keys".
 
+3. Connect with SSH
+   On your localhost, connect to the server with SSH
+   ssh loganlo@loganlo.koding.io
+![](https://github.com/loganlo/resources/blob/master/C4t.png)
 
 # D. Setup Mongodb
+Reference: http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/   
 1. Install Mongodb by following commands:   
    a. `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10`    
    b. `echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list`    
@@ -136,8 +162,9 @@ For more help of iptables commands, type
    i. `echo "mongodb-org-mongos hold" | sudo dpkg --set-selections`   
    j. `echo "mongodb-org-tools hold" | sudo dpkg --set-selections`   
 
-2. 
+2. Start Mongodb with   
+   `sudo service mongod start`
+   If you want to stop/restart Mongodb, type   
+   `sudo service mongod stop`   
+   `sudo service mongod restart`   
 
-sudo service mongod start
-sudo service mongod stop
-sudo service mongod restart
