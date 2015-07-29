@@ -80,18 +80,18 @@ add image A2
    (a) Open file tomcat-users.xml   
        `sudo nano /home/loganlo/tomcat/conf/tomcat-users.xml`   
    (b) Add these lines just above `</tomcat-users>`     
-       `<role rolename=“manager-gui”/>`     
-       `<role rolename=“manager-script”/>`     
-       `<role rolename=“manager-jmx”/>`     
-       `<role rolename=“manager-status”/>`
-       `<role rolename=“admin”/>`     
-       `<user username=“admin" password=“admin" roles="admin,manager-gui,manager-script"/>`     
+       `<role rolename="manager-gui"/>`     
+       `<role rolename="manager-script"/>`     
+       `<role rolename="manager-jmx"/>`     
+       `<role rolename="manager-status"/>`
+       `<role rolename="admin"/>`     
+       `<user username="admin" password="admin" roles="manager-gui,manager-script,manager-jmx,manager-status,admin-gui,admin-script"/>`     
  
 4. Change tomcat server port    
    (a) Open file server.xml   
        `sudo nano /home/loganlo/tomcat/conf/server.xml`    
    (b) Find this line, change the port 8080 to 8084   
-       `<Connector port="**8084**" protocol="HTTP/1.1" ….>`    
+       `<Connector port="8084" protocol="HTTP/1.1" ….>`    
 
 5. Execute Tomcat    
    (a) Execute Tomcat     
