@@ -16,7 +16,8 @@ B.Setup Tomcat
 
 # A. Set IPTables(FireWall)
 Port to be opened:    
-22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 27017, 27019(Mongodb), 56789(Koding), loopback.    
+22(SSH), 80(HTTP), 123(NTP), 443(HTTPS), 8084(Tomcat),   
+27017, 27019(Mongodb), 56789(Koding), loopback.    
 Port might need:    
 Mongodb: 27018,28017.    
 Reference:    
@@ -31,18 +32,17 @@ iptables -h
    sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT    
    sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT    
    sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT    
+   sudo iptables -A INPUT -p tcp --dport 8084 -j ACCEPT   
    sudo iptables -A INPUT -p tcp --dport 56789 -j ACCEPT
   
-3. Allow Mongodb in/out traffic from database server IP, config server IP     
-   iptables -A INPUT -s <ip-address> -p tcp --destination-port 27017     
+3. Allow Mongodb in/out traffic   
+   sudo iptables -A INPUT -p tcp --destination-port 27017     
          -m state --state NEW,ESTABLISHED -j ACCEPT    
-   iptables -A INPUT -s <ip-address> -p tcp --destination-port 27019     
-         -m state --state NEW,ESTABLISHED -j ACCEPT     
-   iptables -A OUTPUT -d <ip-address> -p tcp --source-port 27017     
-         -m state --state ESTABLISHED -j ACCEPT    
+   sudo iptables -A INPUT -p tcp --destination-port 27019     
+         -m state --state NEW,ESTABLISHED -j ACCEPT       
    
 4. Preserve current sessions    
-   sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT 
+   sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT  
 
 5. Enable loopback    
    sudo iptables -I INPUT 1 -i lo -j ACCEPT
@@ -53,7 +53,18 @@ iptables -h
 7. Verify the result with the following command    
    iptables -L
    ![](https://github.com/loganlo/resources/blob/master/A1.png)
-   Login in your VM again to ensure you are not shut out.
+   Refresh your VM to ensure you are not shut out.
+
+8. Save firewall configurations   
+   (a) Save your firewall rules  
+      sudo sh -c "iptables-save > /etc/iptables.rules"    
+   (b) Open network interface configuration file   
+      sudo nano /etc/network/interfaces   
+   (c) Assume interface eth0 is used, let the current rule to be loaded    
+       before interface is up(pre-up) and after it is down(post-down).    
+       Add the following scripts after "iface lo inet loopback"    
+      pre-up iptables-restore < /etc/iptables.rules    
+      post-down iptables-restore < /etc/iptables.downrules    
 
 # B. Install Tomcat
 1. Download latest tomcat, find path from official website    
@@ -68,13 +79,13 @@ iptables -h
 4. Set user name/ password   
    (a) Open file tomcat-users.xml   
        sudo nano /home/loganlo/tomcat/conf/tomcat-users.xml   
-   (b) Add these lines just above </tomcat-users>    
-       <role rolename=“manager-gui”/>   
-       <role rolename=“manager-script”/>   
-       <role rolename=“manager-jmx”/>    
-       <role rolename=“manager-status”/>   
-       <role rolename=“admin”/>   
-       <user username=“admin" password=“admin" roles="admin,manager-gui,manager-script"/>  
+   (b) Add these lines just above `</tomcat-users>`     
+       `<role rolename=“manager-gui”/>`     
+       `<role rolename=“manager-script”/>`     
+       `<role rolename=“manager-jmx”/>`     
+       `<role rolename=“manager-status”/>`
+       `<role rolename=“admin”/>`     
+       `<user username=“admin" password=“admin" roles="admin,manager-gui,manager-script"/>`     
  
 5. Change tomcat server port    
    (a) Open file server.xml   
@@ -93,5 +104,4 @@ iptables -h
       https://code.google.com/p/gwt-examples/downloads/detail?name=Calendar.war    
  
    (b)
-
 
