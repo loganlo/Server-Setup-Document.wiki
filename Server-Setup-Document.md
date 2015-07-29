@@ -65,8 +65,7 @@ For more help of iptables commands, type
        Add the following scripts after `iface lo inet loopback`     
       `pre-up iptables-restore < /etc/iptables.rules`    
       `post-down iptables-restore < /etc/iptables.downrules`    
-
-add image A2   
+![](https://github.com/loganlo/resources/blob/master/A2.png)
 
 # B. Install Tomcat
 1. Download latest tomcat, find path from official website    
@@ -100,7 +99,7 @@ add image A2
    (b) Check the url path of tomcat with your browser as follows.    
       The domain name shall be "yourusername".koding.io      
       `loganlo.koding.io:8084/manager`    
-put image B1
+![](https://github.com/loganlo/resources/blob/master/B1.png)
 
 6. Try Java container, upload an application(.WAR file) to Tomcat    
    (a) Download Calendar.war from    
@@ -109,11 +108,16 @@ put image B1
    (b) Upload Calendar.war. You can achieve this by both ways.   
       Find the button "Select WAR file to upload" on `loganlo.koding.io:8084/manager`   
       Upload your file and click "Deploy".   
-      put image B2
+![](https://github.com/loganlo/resources/blob/master/B2.png)
 
       Or drag and drop the file to VM. Move it to folder /home/logan/tomcat/webapps    
-put image B3 
+![](https://github.com/loganlo/resources/blob/master/B3.png)
 
    (c) Go to the url path of the application.    
        `http://loganlo.koding.io:8084/Calendar/`    
-put image B4
+![](https://github.com/loganlo/resources/blob/master/B4.png)
+
+# C. Set SSH
+1. 
+
+
