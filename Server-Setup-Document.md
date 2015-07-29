@@ -28,17 +28,17 @@ For more help of iptables commands, type
 1. Install iptables    
    `sudo apt-get install iptables`
 2. Accept income traffic: SSH,HTTP,NTP,HTTPS    
-   `sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT    `
-   `sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT    `
-   `sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT    `
-   `sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT    `
-   `sudo iptables -A INPUT -p tcp --dport 8084 -j ACCEPT   `
-   `sudo iptables -A INPUT -p tcp --dport 56789 -j ACCEPT`
+   `sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT`    
+   `sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT`    
+   `sudo iptables -A INPUT -p tcp --dport 123 -j ACCEPT`    
+   `sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT`    
+   `sudo iptables -A INPUT -p tcp --dport 8084 -j ACCEPT`   
+   `sudo iptables -A INPUT -p tcp --dport 56789 -j ACCEPT`   
   
 3. Allow Mongodb in/out traffic   
-   `sudo iptables -A INPUT -p tcp --destination-port 27017     `
-         `-m state --state NEW,ESTABLISHED -j ACCEPT    `
-   `sudo iptables -A INPUT -p tcp --destination-port 27019     `
+   `sudo iptables -A INPUT -p tcp --destination-port 27017`     
+         `-m state --state NEW,ESTABLISHED -j ACCEPT`    
+   `sudo iptables -A INPUT -p tcp --destination-port 27019`     
          `-m state --state NEW,ESTABLISHED -j ACCEPT`       
    
 4. Preserve current sessions    
@@ -62,8 +62,8 @@ For more help of iptables commands, type
       `sudo nano /etc/network/interfaces`   
    (c) Assume interface eth0 is used, let the current rule to be loaded    
        before interface is up(pre-up) and after it is down(post-down).    
-       Add the following scripts after `iface lo inet loopback`    
-      `pre-up iptables-restore < /etc/iptables.rules    `
+       Add the following scripts after `iface lo inet loopback`     
+      `pre-up iptables-restore < /etc/iptables.rules`    
       `post-down iptables-restore < /etc/iptables.downrules`    
 
 add image A2   
@@ -87,20 +87,20 @@ add image A2
        `<role rolename=“admin”/>`     
        `<user username=“admin" password=“admin" roles="admin,manager-gui,manager-script"/>`     
  
-5. Change tomcat server port    
+4. Change tomcat server port    
    (a) Open file server.xml   
-       `sudo nano /home/loganlo/tomcat/conf/server.xml`
+       `sudo nano /home/loganlo/tomcat/conf/server.xml`    
    (b) Find this line, change the port 8080 to 8084   
        `<Connector port="**8084**" protocol="HTTP/1.1" ….>`    
 
-6. Execute Tomcat    
+5. Execute Tomcat    
    (a) Execute Tomcat     
       `sudo bash /home/loganlo/tomcat/bin/startup.sh`   
    (b) Check the url path of tomcat with your browser as follows.    
       The domain name shall be "yourusername".koding.io      
       `loganlo.koding.io:8084/manager`    
 
-7. Try Java container, upload an application(.WAR file) to Tomcat    
+6. Try Java container, upload an application(.WAR file) to Tomcat    
    (a) Download Calendar.war from    
       https://code.google.com/p/gwt-examples/downloads/detail?name=Calendar.war    
  
