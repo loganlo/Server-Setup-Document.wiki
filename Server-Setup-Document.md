@@ -96,8 +96,8 @@ For more help of iptables commands, type
    (a) Execute Tomcat     
       `sudo bash /home/loganlo/tomcat/bin/startup.sh`
       If you want to restart Tomcat, execute shutdown.sh then startup.sh   
-   (b) Check the url path of tomcat with your browser as follows.    
-      The domain name shall be "yourusername".koding.io      
+   (b) Check the url path of tomcat manager, the username/password are admin/admin    
+      as set in step 3. The domain name shall be "yourusername".koding.io      
       `loganlo.koding.io:8084/manager`    
 ![](https://github.com/loganlo/resources/blob/master/B1.png)
 
@@ -121,3 +121,19 @@ For more help of iptables commands, type
 1. 
 
 
+
+
+# D. Setup Mongodb
+1. Install Mongodb by following commands:
+   `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10`    
+   `echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list`    
+   `sudo apt-get update`   
+   `sudo apt-get install -y mongodb-org`   
+   `sudo apt-get install -y mongodb-org=3.0.4 mongodb-org-server=3.0.4 mongodb-org-shell=3.0.4 mongodb-org-mongos=3.0.4 mongodb-org-tools=3.0.4`   
+   `echo "mongodb-org hold" | sudo dpkg --set-selections`   
+   `echo "mongodb-org-server hold" | sudo dpkg --set-selections`   
+   `echo "mongodb-org-shell hold" | sudo dpkg --set-selections`   
+   `echo "mongodb-org-mongos hold" | sudo dpkg --set-selections`   
+   `echo "mongodb-org-tools hold" | sudo dpkg --set-selections`   
+
+2. 
