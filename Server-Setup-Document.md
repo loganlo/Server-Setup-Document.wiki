@@ -63,5 +63,30 @@ iptables -h
    sudo tar -zxf /tmp/apache-tomcat-*.tar.gz -C /opt
 
 3. Move    
-   sudo mv /opt/apache-tomcat-8.0.24/ /home/loganlo/tomcat
+   sudo mv /opt/apache-tomcat-8.0.24/ /home/loganlo/tomcat    
+
+4. Set user name/ password   
+   (a) Open file tomcat-users.xml   
+       sudo nano /home/loganlo/tomcat/conf/tomcat-users.xml   
+   (b) Add these lines just above </tomcat-users>    
+       <role rolename=“manager-gui”/>   
+       <role rolename=“manager-script”/>   
+       <role rolename=“manager-jmx”/>    
+       <role rolename=“manager-status”/>   
+       <role rolename=“admin”/>   
+       <user username=“admin" password=“admin" roles="admin,manager-gui,manager-script/>  
+ 
+5. Change tomcat server port    
+   (a) Open file server.xml   
+       sudo nano /home/loganlo/tomcat/conf/server.xml
+   (b) Find this line, change the port 8080 to 8084   
+       <Connector port="**8080**" protocol="HTTP/1.1" ….>   
+
+6. Execute tomcat
+  (a) Execute tomcat    
+      sudo bash /home/loganlo/tomcat/bin/startup.sh  
+  (b) Check the url path of tomcat 
+
+
+
 
