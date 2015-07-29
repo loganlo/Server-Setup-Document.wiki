@@ -95,13 +95,25 @@ add image A2
 
 5. Execute Tomcat    
    (a) Execute Tomcat     
-      `sudo bash /home/loganlo/tomcat/bin/startup.sh`   
+      `sudo bash /home/loganlo/tomcat/bin/startup.sh`
+      If you want to restart Tomcat, execute shutdown.sh then startup.sh   
    (b) Check the url path of tomcat with your browser as follows.    
       The domain name shall be "yourusername".koding.io      
       `loganlo.koding.io:8084/manager`    
+put image B1
 
 6. Try Java container, upload an application(.WAR file) to Tomcat    
    (a) Download Calendar.war from    
       https://code.google.com/p/gwt-examples/downloads/detail?name=Calendar.war    
- 
-   (b)
+
+   (b) Upload Calendar.war. You can achieve this by both ways.   
+      Find the button "Select WAR file to upload" on `loganlo.koding.io:8084/manager`   
+      Upload your file and click "Deploy".   
+      put image B2
+
+      Or drag and drop the file to VM. Move it to folder /home/logan/tomcat/webapps    
+put image B3 
+
+   (c) Go to the url path of the application.    
+       `http://loganlo.koding.io:8084/Calendar/`    
+put image B4
