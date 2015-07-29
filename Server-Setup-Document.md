@@ -74,19 +74,24 @@ iptables -h
        <role rolename=“manager-jmx”/>    
        <role rolename=“manager-status”/>   
        <role rolename=“admin”/>   
-       <user username=“admin" password=“admin" roles="admin,manager-gui,manager-script/>  
+       <user username=“admin" password=“admin" roles="admin,manager-gui,manager-script"/>  
  
 5. Change tomcat server port    
    (a) Open file server.xml   
        sudo nano /home/loganlo/tomcat/conf/server.xml
    (b) Find this line, change the port 8080 to 8084   
-       <Connector port="**8080**" protocol="HTTP/1.1" ….>   
+       <Connector port="**8084**" protocol="HTTP/1.1" ….>    
 
-6. Execute tomcat
-  (a) Execute tomcat    
-      sudo bash /home/loganlo/tomcat/bin/startup.sh  
-  (b) Check the url path of tomcat 
+6. Execute Tomcat    
+   (a) Execute Tomcat     
+      sudo bash /home/loganlo/tomcat/bin/startup.sh   
+   (b) Check the url path of tomcat    
 
 
+7. Try Java container, upload an application(.WAR file) to Tomcat    
+   (a) Download Calendar.war from    
+      https://code.google.com/p/gwt-examples/downloads/detail?name=Calendar.war    
+ 
+   (b)
 
 
