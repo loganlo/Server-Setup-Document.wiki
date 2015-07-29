@@ -137,3 +137,7 @@ For more help of iptables commands, type
    j. `echo "mongodb-org-tools hold" | sudo dpkg --set-selections`   
 
 2. 
+
+sudo service mongod start
+sudo service mongod stop
+sudo service mongod restart
