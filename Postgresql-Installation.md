@@ -21,11 +21,11 @@ Digital Ocean VM, Postgresql 9.3
 
 4. Create a table "infinitestone", set data fields. The paramater "SERIAL" can generate element ID
    automatically and incrementally.    
-   `CREATE TABLE infinitestone(stone_id SERIAL, color VARCHAR(20), power VARCHAR(20), holder VARCHAR(20));`
+   `CREATE TABLE infinitestone(stone_id SERIAL, color VARCHAR(20), power VARCHAR(20), holder VARCHAR(20));`    
    If success, the response shall be `CREATE TABLE`.
 
 5. Fill data in.    
-   `INSERT INTO infinitestone(color, power, holder) VALUES ('Yellow','Mind','Vision');`    
+   `INSERT INTO infinitestone(color, power, holder) VALUES ('Yellow','Mind','loki');`    
    If success, the response shall be `INSERT 0 1`.
 
 6. Change the owner of database "lokisscepter" to "loki".    
@@ -37,6 +37,13 @@ Digital Ocean VM, Postgresql 9.3
    `SELECT * FROM infinitestone;`    
    Use `\du` to check all users, `\list` to check all databases(press q to get out),     
    and `\dt` to check tables in the current database.
+
+8. Data update.    
+   You can add or delete column in a table by following commands:   
+   `ALTER TABLE infinitestone ADD firstmovie VARCHAR(20);`    
+   `ALTER TABLE infinitestone DROP firstmovie;`    
+   Since after Avenger II:Age of Ultron the stone holder have become Vision, we might update our table:
+   `UPDATE infinitestone set holder = 'Vision' WHERE color = 'Yellow';`
 
 # Enable Remote Access
 1. If you are in psql, get out.    
