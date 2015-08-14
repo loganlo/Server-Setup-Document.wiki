@@ -42,12 +42,30 @@ Digital Ocean VM, Postgresql 9.3
    You can add or delete column in a table by following commands:   
    `ALTER TABLE infinitestone ADD firstmovie VARCHAR(20);`    
    `ALTER TABLE infinitestone DROP firstmovie;`    
-   Since after Avenger II:Age of Ultron the stone holder have become Vision, we might update our table:
+   Since after Avenger II:Age of Ultron the stone holder have become Vision, we might update our table:    
    `UPDATE infinitestone set holder = 'Vision' WHERE color = 'Yellow';`
 
 # Enable Remote Access
 1. If you are in psql, get out.    
    `\q`
-2. Locate file
+2. Locate file pg_hba.conf
    `psql -t -P format=unaligned -c 'show hba_file';`    
+   In our case, the result is     
    /etc/postgresql/9.3/main/pg_hba.conf
+
+3. Access pg_hba.conf    
+   `nano /etc/postgresql/9.3/main/pg_hba.conf`
+4. 
+# IPv4 local connections:
+host    all         all         0.0.0.0/0         md5
+
+5. Access postgresql.conf    
+  `nano /etc/postgresql/9.3/main/postgresql.conf`    
+   Modify listen_address     
+   `listen_addresses = '*'`    
+   After the changes you have to reload the configuration (as a superuser):    
+   `SELECT pg_reload_conf();`
+
+6. Start postgresql server    
+   `/etc/init.d/postgresql start`
+
