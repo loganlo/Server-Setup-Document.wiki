@@ -14,10 +14,10 @@ Digital Ocean VM, Postgresql 9.3
    `psql`   
    `CREATE USER loki WITH PASSWORD 'loki';`
 
-3. Create a database "lokisscepter", enter it.   
-   `CREATE DATABASE lokisscepter;`    
+3. Create a database "marveltreasure", enter it.   
+   `CREATE DATABASE marveltreasure;`    
    `\q`    
-   `psql -d lokisscepter`    
+   `psql -d marveltreasure`    
 
 4. Create a table "infinitestone", set data fields. The paramater "SERIAL" can generate element ID
    automatically and incrementally.    
@@ -28,8 +28,8 @@ Digital Ocean VM, Postgresql 9.3
    `INSERT INTO infinitestone(color, power, holder) VALUES ('Yellow','Mind','loki');`    
    If success, the response shall be `INSERT 0 1`.
 
-6. Change the owner of database "lokisscepter" to "loki".    
-   `ALTER DATABASE lokisscepter OWNER TO loki;`    
+6. Change the owner of database "marveltreasure" to "loki".    
+   `ALTER DATABASE marveltreasure OWNER TO loki;`    
    If success, the response shall be `ALTER DATABASE`.
 
 7. Validate.    
@@ -42,7 +42,7 @@ Digital Ocean VM, Postgresql 9.3
    You can add or delete column in a table by following commands:   
    `ALTER TABLE infinitestone ADD firstmovie VARCHAR(20);`    
    `ALTER TABLE infinitestone DROP firstmovie;`    
-   Since after Avenger II:Age of Ultron the stone holder have become Vision, we might update our table:    
+   Since after Avengers II:Age of Ultron the stone holder have become Vision, we might update our table:    
    `UPDATE infinitestone set holder = 'Vision' WHERE color = 'Yellow';`
 
 # Enable Remote Access
@@ -68,4 +68,3 @@ host    all         all         0.0.0.0/0         md5
 
 6. Start postgresql server    
    `/etc/init.d/postgresql start`
-
