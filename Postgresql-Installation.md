@@ -55,8 +55,7 @@ Digital Ocean VM, Postgresql 9.3
 
 3. Access pg_hba.conf    
    `nano /etc/postgresql/9.3/main/pg_hba.conf`
-4. 
-# IPv4 local connections:
+4. IPv4 local connections:
 host    all         all         0.0.0.0/0         md5
 
 5. Access postgresql.conf    
