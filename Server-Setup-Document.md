@@ -135,7 +135,7 @@ http://learn.koding.com/guides/ssh-into-your-vm/
       `ssh-add ~/.ssh/id_rsa`   
       Enter password again.    
 ![](https://github.com/loganlo/resources/blob/master/C2.png)
-   d. Copy your public key from .ssh/id_rsa.pub     
+   d. Copy your public key from .ssh/id_rsa.pub
 
 2. Add key in your server on Koding VM   
    On your VM on Koding.com, Create folder ".ssh" and file "authorized_keys".   
