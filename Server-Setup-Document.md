@@ -124,10 +124,10 @@ https://help.github.com/articles/generating-ssh-keys/#platform-linux
 http://learn.koding.com/guides/ssh-into-your-vm/   
 1. Generate a new SSL key on localhost.     
    Generate a key by username, here for example "loganlo"   
-   `ssh-keygen -t rsa -b 4096 -C loganlo`   
+   `ssh-keygen -t rsa -b 4096 -C loganlo`
 2. Decide the storage path of key file. Here just press "Enter" for    
       /loganlo/.ssh/id_rsa     
-      Enter password twice, here for example "loganlo".   
+      Enter password twice, here for example "loganlo".
 ![](https://github.com/loganlo/resources/blob/master/C1.png)
 
 3. Add your key to the ssh-agent.   
