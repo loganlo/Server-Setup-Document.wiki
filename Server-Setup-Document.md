@@ -133,15 +133,15 @@ http://learn.koding.com/guides/ssh-into-your-vm/
    c. Add your key to the ssh-agent.   
       `eval "$(ssh-agent -s)"`   
       `ssh-add ~/.ssh/id_rsa`   
-      Enter password again.    
+      Enter password again.
 ![](https://github.com/loganlo/resources/blob/master/C2.png)
    d. Copy your public key from .ssh/id_rsa.pub
 
 2. Add key in your server on Koding VM   
-   On your VM on Koding.com, Create folder ".ssh" and file "authorized_keys".   
+   a. On your VM on Koding.com, Create folder ".ssh" and file "authorized_keys".   
    `mkdir -p ~/.ssh`    
    `nano ~/.ssh/authorized_keys`    
-   Paste the public key in step 1.d to "authorized_keys".
+   b. Paste the public key in step 1.d to "authorized_keys".
 
 3. Connect with SSH
    On your localhost, connect to the server with SSH
