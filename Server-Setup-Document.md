@@ -139,9 +139,9 @@ http://learn.koding.com/guides/ssh-into-your-vm/
 
 2. Add key in your server on Koding VM   
    On your VM on Koding.com, Create folder ".ssh" and file "authorized_keys".   
-   `mkdir -p ~/.ssh`
-   `nano ~/.ssh/authorized_keys`
-   Paste the public key from step 1 to "authorized_keys".
+   `mkdir -p ~/.ssh`    
+   `nano ~/.ssh/authorized_keys`    
+   Paste the public key in step 1.d to "authorized_keys".
 
 3. Connect with SSH
    On your localhost, connect to the server with SSH
