@@ -122,28 +122,28 @@ For more help of iptables commands, type
 Reference:   
 https://help.github.com/articles/generating-ssh-keys/#platform-linux   
 http://learn.koding.com/guides/ssh-into-your-vm/   
-1. Generate a new SSL key on localhost   
-   a. Generate a key by username, here for example "loganlo"   
-      `ssh-keygen -t rsa -b 4096 -C loganlo`   
-   b. Decide the storage path of key file. Here just press "Enter" for    
+1. Generate a new SSL key on localhost.     
+   Generate a key by username, here for example "loganlo"   
+   `ssh-keygen -t rsa -b 4096 -C loganlo`   
+2. Decide the storage path of key file. Here just press "Enter" for    
       /loganlo/.ssh/id_rsa     
       Enter password twice, here for example "loganlo".   
 ![](https://github.com/loganlo/resources/blob/master/C1.png)
 
-   c. Add your key to the ssh-agent.   
+3. Add your key to the ssh-agent.   
       `eval "$(ssh-agent -s)"`   
       `ssh-add ~/.ssh/id_rsa`   
       Enter password again.
 ![](https://github.com/loganlo/resources/blob/master/C2.png)
-   d. Copy your public key from .ssh/id_rsa.pub
+4. Copy your public key from .ssh/id_rsa.pub
 
-2. Add key in your server on Koding VM   
-   a. On your VM on Koding.com, Create folder ".ssh" and file "authorized_keys".   
+5. Add key in your server on Koding VM   
+   On your VM on Koding.com, Create folder ".ssh" and file "authorized_keys".   
    `mkdir -p ~/.ssh`    
    `nano ~/.ssh/authorized_keys`    
-   b. Paste the public key in step 1.d to "authorized_keys".
+   Paste the public key in step 1.d to "authorized_keys".
 
-3. Connect with SSH
+6. Connect with SSH
    On your localhost, connect to the server with SSH
    ssh loganlo@loganlo.koding.io
 ![](https://github.com/loganlo/resources/blob/master/C4t.png)
