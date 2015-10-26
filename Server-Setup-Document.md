@@ -42,7 +42,7 @@ For more help of iptables commands, type
    `sudo iptables -A INPUT -p tcp --destination-port 27019`     
          `-m state --state NEW,ESTABLISHED -j ACCEPT`       
    
-4. Preserve current sessions    
+4. Permit established sessions    
    `sudo iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT ` 
 
 5. Enable loopback    
